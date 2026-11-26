@@ -1,0 +1,20 @@
+name = "SPrimes"
+version = "0.1.0"
+defaultTargets = ["SPrimes"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[require]]
+name = "SPCL"
+git = "https://github.com/rndmx/SPCL"
+rev = "491f08dc95f2fe44171add294b525f7e65bd7d46"
+
+[[lean_lib]]
+name = "SPrimes"
