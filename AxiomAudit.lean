@@ -335,3 +335,17 @@ open SPrimes
 #print axioms SPrimes.ZpSets.zpEval_tau_phi
 #print axioms SPrimes.ZpSets.zpEval_tau
 #print axioms SPrimes.prop_burnside_Zp
+
+-- Factorization (Section 9, on top of Natfunbasis)
+#print axioms SPrimes.Factorization.lem_var
+#print axioms SPrimes.Factorization.prop_nonunique
+#print axioms SPrimes.Factorization.nf_fermatComp_irreducible
+#print axioms SPrimes.Factorization.thm_Fprime
+#print axioms SPrimes.Factorization.nf_two_pow
+#print axioms SPrimes.Factorization.rem_fact_a
+#print axioms SPrimes.Factorization.rem_fact_b
+#print axioms SPrimes.Factorization.fermat_dvd_fB
+#print axioms SPrimes.Factorization.nf_fermat
+#print axioms SPrimes.Factorization.rem_fact_c
+#print axioms SPrimes.Factorization.rem_fact_d
+#print axioms SPrimes.Factorization.rem_fact_d_values

@@ -16,5 +16,10 @@ name = "SPCL"
 git = "https://github.com/rndmx/SPCL"
 rev = "491f08dc95f2fe44171add294b525f7e65bd7d46"
 
+[[require]]
+name = "natfunbasis"
+git = "https://github.com/SPCL-basis/SPCL-basis"
+rev = "b47000a0d643d4dc44592daca82d54e14fdef55e"
+
 [[lean_lib]]
 name = "SPrimes"

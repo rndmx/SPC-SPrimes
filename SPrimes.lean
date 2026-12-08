@@ -52,3 +52,4 @@ import SPrimes.PadicThm
 import SPrimes.PadicCor
 import SPrimes.ExtraKnuthArrows
 import SPrimes.ExtraBurnsideZpSets
+import SPrimes.Factorization
