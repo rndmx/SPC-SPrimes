@@ -1,4 +1,5 @@
 import SPrimes
+import SEANAT
 open SPrimes
 #print axioms evPeriodic
 #print axioms infinite_composite_of_not_rigid
@@ -349,3 +350,6 @@ open SPrimes
 #print axioms SPrimes.Factorization.rem_fact_c
 #print axioms SPrimes.Factorization.rem_fact_d
 #print axioms SPrimes.Factorization.rem_fact_d_values
+
+-- SEANAT (Section 14, spectrum)
+#print axioms SEANAT.spectrum_injective

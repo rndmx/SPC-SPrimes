@@ -1,6 +1,6 @@
 name = "SPrimes"
 version = "0.1.0"
-defaultTargets = ["SPrimes"]
+defaultTargets = ["SPrimes", "SEANAT"]
 
 [leanOptions]
 autoImplicit = false
@@ -23,3 +23,6 @@ rev = "b47000a0d643d4dc44592daca82d54e14fdef55e"
 
 [[lean_lib]]
 name = "SPrimes"
+
+[[lean_lib]]
+name = "SEANAT"
