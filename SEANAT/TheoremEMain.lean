@@ -34,9 +34,9 @@ theorem separation (hSC : SchanuelConjecture) {f' : NatFun} (hf' : 2 ≤ value f
   obtain ⟨-, -, a, ha, hak, hfree, hAD⟩ := towerSkeleton hSC hr hr2 W₀ (levelWorld W₀)
     (isLevelExtension_levelWorld W₀) hk hA
   rcases eq_or_lt_of_le hak with rfl | hlt
-  · -- 3.2.3: `a = k`
+  · -- the case `a = k`
     exact expIndep_levelWorld_of_free hk1 hYk hr hfree
-  · -- 3.3: the case `j_0 + 2 ≤ a < k` is impossible (not formalized)
+  · -- the case `j_0 + 2 ≤ a < k` is impossible (Prop E (b), `PropEb.lean`)
     exfalso
     exact PropEb.propE_b_lt hf' hW₀ hr hcross ha hlt hfree hAD
 
@@ -55,15 +55,15 @@ theorem lemmaP_fails_at_zero (k : ℕ) :
 -- Lemma P is proved in `LemmaP.lean` (`lemmaP_proof`). The hypothesis `hTf'` (`f'` is `T`-free) is
 -- the one used in the paper's proof; `theoremE` derives it from `k ≥ G_0 + 2`.
 /-- Lemma P (Lemma 14.18). -/
-theorem lemmaP (hSC : SchanuelConjecture) {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
+theorem lemmaP {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
     (hr : 1 < r) (hTf' : TFree k f')
     (hcross : value (input ^ V k) r = value f' r) {u v : NatFun} (hu : u ≠ 1) (hTu : TFree k u)
     (hTv : TFree k v) :
     ∃ w, TFree k w ∧ value w r = value u r ^ value v r ∧ (w = u ^ v ∨ SubExpr f' w) :=
-  lemmaP_proof hSC hf' hr hTf' hcross hu hTu hTv
+  lemmaP_proof hf' hr hTf' hcross hu hTu hTv
 
 /-- Theorem D' (Theorem 14.19). -/
-theorem theoremD' (hSC : SchanuelConjecture) {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
+theorem theoremD' {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
     (hr : 1 < r) (hTf' : TFree k f') (hcross : value (input ^ V k) r = value f' r) (h : NatFun) :
     ∃ w, TFree k w ∧ value w r = value h r ∧ (TFree k h → w = h) ∧ (¬ TFree k h → SubExpr f' w) := by
   have hr0 : (0 : ℝ) < r := by linarith
@@ -122,7 +122,7 @@ theorem theoremD' (hSC : SchanuelConjecture) {f' : NatFun} (hf' : 2 ≤ value f'
       have := one_lt_value_of_ne_one hA1 hr
       rw [← hva, h1, value_one' hr0] at this
       exact lt_irrefl _ this
-    obtain ⟨w, hw, hv, hor⟩ := lemmaP hSC hf' hr hTf' hcross hwa1 hwa hwb
+    obtain ⟨w, hw, hv, hor⟩ := lemmaP hf' hr hTf' hcross hwa1 hwa hwb
     refine ⟨w, hw, by rw [hv, value_pow _ _ hr0, hva, hvb], ?_⟩
     rcases hor with rfl | hs
     · by_cases hAT : TFree k A
@@ -157,7 +157,7 @@ theorem theoremE (hSC : SchanuelConjecture) {f f' : NatFun} (hf' : 2 ≤ value f
     have := (worldOf f').j0_spec.2.2
     change (worldOf f').j0 < k
     omega)
-  obtain ⟨w, hw, hwv, ht, hs⟩ := theoremD' hSC hf' hr1 hTf' hcross h
+  obtain ⟨w, hw, hwv, ht, hs⟩ := theoremD' hf' hr1 hTf' hcross h
   have hwf : w = f := separation hSC hf' (isWorldOf_worldOf f') (by omega) hr1 hr2 hcross hw hTf
     (hwv.trans hval)
   by_cases hT : TFree k h

@@ -138,7 +138,7 @@ theorem lemmaP_main {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ} (
   exact sum s hs hv hTv u hu hTu
 
 /-- Lemma P (Lemma 14.18). -/
-theorem lemmaP_proof (hSC : SchanuelConjecture) {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
+theorem lemmaP_proof {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
     (hr : 1 < r) (hTf' : TFree k f')
     (hcross : value (input ^ V k) r = value f' r) {u v : NatFun} (hu : u ≠ 1) (hTu : TFree k u)
     (hTv : TFree k v) :
