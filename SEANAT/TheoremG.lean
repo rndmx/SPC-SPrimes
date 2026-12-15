@@ -72,7 +72,7 @@ theorem propB'_counterexample : ∃ (m : NatFun) (k : ℕ) (r : ℝ), 1 < r ∧ 
       simp at this
     · simp; linarith
 
-/-! ## Helpers for Prop B' -/
+/-! ## Helpers for Prop B -/
 
 /-- A binomial relation `(y + 1)^N = y^z E` makes `y` algebraic over a field containing `E ≠ 0`. -/
 theorem isAlg_of_rel (F : IntermediateField ℚ ℝ) {y E : ℝ} (hy : 0 < y) (hE : E ∈ F) (hE0 : E ≠ 0)
@@ -156,7 +156,7 @@ def levelWorldG (W : World) (j : ℕ) : World where
   R_isBase := W.R_isBase
   R_vars := fun ρ hρ j hj hj0 => Finset.mem_union_left _ (W.R_vars ρ hρ j hj hj0)
 
-/-- Prop B' (Proposition 14.22): at a crossing `r^(m(r)) = V_k(r) + 1` in `(1, θ)`, with `m` the chosen
+/-- Prop B (Proposition 14.22): at a crossing `r^(m(r)) = V_k(r) + 1` in `(1, θ)`, with `m` the chosen
 atom of `G` and `k ≥ G(W_G) + 2`, `r` is transcendental and the world `W_0 = U_k + ρ*` has independent
 exponents. -/
 theorem propB' (hSC : SchanuelConjecture) {G m : NatFun} (hG : ¬ IsPure G) (hm : IsChosenAtom G m)
@@ -565,7 +565,7 @@ theorem isWorldOfG_worldG (h : NatFun) : IsWorldOfG h (worldG h) := by
   rw [Finset.mem_insert, Finset.mem_union, Finset.mem_image, mem_factorBases]
   rfl
 
-/-! ## Lemma 1.1: purity through `+`, `·`, `^` -/
+/-! ## Lemma 14.21: purity through `+`, `·`, `^` -/
 
 theorem isPure_of_vars {h a b : NatFun} (ha : IsPure a) (hb : IsPure b)
     (hv : ∀ j ∈ (P h).vars, j ≠ 0 → j ∈ (P a).vars ∨ j ∈ (P b).vars) : IsPure h := by
@@ -841,7 +841,7 @@ theorem eq_monomial_of_support {p : MvPolynomial ℕ ℕ} {μ : ℕ →₀ ℕ} 
   · by_contra hne
     exact hν (h ν (mem_support_iff.mpr hne)).symm
 
-/-- The power case of Lemma 1.1: if `a`, `b` are pure and `a^b` is not, then `P(a)` has two monomials and
+/-- The power case of Lemma 14.21: if `a`, `b` are pure and `a^b` is not, then `P(a)` has two monomials and
 `P(b)` a non-constant monomial. -/
 theorem pow_nonpure_cases {a b : NatFun} (ha : IsPure a) (hb : IsPure b) (h : ¬ IsPure (a ^ b)) :
     (∃ μ₁ ∈ (P a).support, ∃ μ₂ ∈ (P a).support, μ₁ ≠ μ₂) ∧ ∃ d ∈ (P b).support, d ≠ 0 := by
@@ -859,7 +859,7 @@ theorem pow_nonpure_cases {a b : NatFun} (ha : IsPure a) (hb : IsPure b) (h : ¬
   rw [hPa] at hπ
   exact hng (goodFactor_of_monomial (mem_support_iff.mp hμ) hπ)
 
-/-! ## Lemma 1.1: values at `θ` -/
+/-! ## Lemma 14.21: values at `θ` -/
 
 theorem not_isConstFun_of_support {f : NatFun} {d : ℕ →₀ ℕ} (hd : d ∈ (P f).support) (hd0 : d ≠ 0) :
     ¬ IsConstFun f := by
@@ -914,7 +914,7 @@ theorem le_theta_rpow (s : ℝ) : s ≤ Real.exp (Real.exp (-1)) ^ s := by
   have hpos := Real.exp_pos 1
   nlinarith [mul_le_mul_of_nonneg_left h hpos.le]
 
-/-- Lemma 1.1: a non-pure `h` has `h(θ) ≥ (θ+1)^θ`. -/
+/-- Lemma 14.21: a non-pure `h` has `h(θ) ≥ (θ+1)^θ`. -/
 theorem lemma11 (h : NatFun) (hh : ¬ IsPure h) :
     (Real.exp (Real.exp (-1)) + 1) ^ Real.exp (Real.exp (-1)) ≤ value h (Real.exp (Real.exp (-1))) := by
   have hθ : 1 < Real.exp (Real.exp (-1)) := one_lt_theta
@@ -980,7 +980,7 @@ theorem lemma11 (h : NatFun) (hh : ¬ IsPure h) :
         _ ≤ value A (Real.exp (Real.exp (-1))) ^ value B (Real.exp (Real.exp (-1))) :=
             Real.rpow_le_rpow_of_exponent_le h1 h2
 
-/-! ## Lemma 1.1: numerics -/
+/-! ## Lemma 14.21: numerics -/
 
 theorem theta_ge : (1.443 : ℝ) ≤ Real.exp (Real.exp (-1)) := by
   have hx : (0.36787944 : ℝ) ≤ Real.exp (-1) := by
@@ -1144,7 +1144,7 @@ theorem theoremG_of_noPartner {G : NatFun} (hG : ¬ IsPure G)
   intro h
   exact hk r hr1 hrθ hc (h ▸ hSp)
 
-/-! ## Section 4: the world `W_0` and Prop F as an instance of Lemma W -/
+/-! ## The world `W_0` and Prop F as an instance of Lemma W -/
 
 theorem totalDegree_eq_zero_of_isUnit {u : MvPolynomial ℕ ℤ} (hu : IsUnit u) : u.totalDegree = 0 := by
   obtain ⟨v, hv⟩ := hu.exists_right_inv
@@ -1531,7 +1531,7 @@ theorem eq_of_noPure {W : World} {r : ℝ} (hW : World.NoPureRelation W r) {p q 
   have := World.eq_zero_of_noPure hW hmem hev
   exact map_injective f hinj (sub_eq_zero.mp this)
 
-/-! ## Section 5: the modified normal form `P^` -/
+/-! ## The modified normal form `P^` -/
 
 /-- `ρ* = Y_k + 1` in `ℕ[X]`. -/
 def rhoN (k : ℕ) : MvPolynomial ℕ ℕ := X (Y k) + 1
@@ -2167,7 +2167,7 @@ theorem Pow_one_left (B : MvPolynomial ℕ ℕ) : Pow 1 B = 1 := by
   rw [map_one, UniqueFactorizationMonoid.factors_one]
   simp
 
-/-- Lemma 5.2: `P^(e) = P(h)`, or `P^(e)` is marked. -/
+/-- Lemma 14.24: `P^(e) = P(h)`, or `P^(e)` is marked. -/
 theorem lemma52 {μ : ℕ →₀ ℕ} {k : ℕ} (hk : 2 ≤ k) (e : Natfunbasis.UnaryExpr) :
     PHat μ k e = P (Natfunbasis.NaturalFunction.ofExpr e) ∨ MarkedG k (PHat μ k e) := by
   classical
@@ -2216,7 +2216,7 @@ theorem lemma52 {μ : ℕ →₀ ℕ} {k : ℕ} (hk : 2 ≤ k) (e : Natfunbasis.
           · right; exact marked_PowS_right hk hA hA1 hb
     · right; exact marked_PowS_left hk hA hB ha
 
-/-! ## Section 3: Prop B (c) -/
+/-! ## Prop B (c) -/
 
 -- Route of the proof of Case AD (same notions as the paper, shorter route): by Lemma TS
 -- (`towerSkeleton`) the AD levels `Y_(a+1), ..., Y_k` do not enlarge the span of the exponents

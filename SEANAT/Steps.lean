@@ -408,7 +408,7 @@ def IndexStep (V W : World) (l : ℕ) : Prop :=
 def BaseStep (V W : World) (ρ : MvPolynomial ℕ ℤ) : Prop :=
   ρ ∉ V.R ∧ W.L = V.L ∧ W.R = insert ρ V.R
 
-/-! ## Helpers: constructions (Lemma 0.2) -/
+/-! ## Helpers: constructions (Lemma 14.6) -/
 
 theorem ext' {V W : World} (hL : V.L = W.L) (hR : V.R = W.R) : V = W := by
   cases V; cases W; simp only at hL hR; subst hL; subst hR; rfl
@@ -512,7 +512,7 @@ theorem sub_trans {A B C : World} (h1 : A.Sub B) (h2 : B.Sub C) : A.Sub C :=
 
 theorem sub_refl (A : World) : A.Sub A := ⟨subset_rfl, subset_rfl⟩
 
-/-- Lemma 0.2 with the containments in the intended direction: every `U` of the chain satisfies
+/-- Constructions (Lemma 14.6), with the containments as in the paper: every `U` of the chain satisfies
 `V ⊆ U ⊆ W` (i.e. `U.Sub V ∧ W.Sub U`, since `X.Sub Y` means `Y ⊆ X`). -/
 theorem exists_construction' {V W : World} (h : W.Sub V) :
     ∃ chain : List World, chain.head? = some V ∧ chain.getLast? = some W ∧
@@ -685,7 +685,7 @@ theorem expPoly_eq {V : World} {v : GVar} (hv : v ∈ V.expIdx) {ρ : MvPolynomi
       · exact eq_of_dvd_pos (prime_of_inA hρ) hρ.1 hA.2.1 (hA.1 _ (fun _ ↦ one_pos)) h
     rw [this]; exact hσ
 
-/-- Proof of Lemma 1.1 (1): exponentiate, clear denominators, use unique factorisation. -/
+/-- Proof of Lemma 14.7 (1): exponentiate, clear denominators, use unique factorisation. -/
 theorem log_not_mem_span {V : World} {r : ℝ} (hr : 0 < r) (hV : NoPureRelation V r)
     {ρ : MvPolynomial ℕ ℤ} (hρ : InA ρ) (hρV : ρ ∉ V.R) (hρvars : ρ ∈ supported ℤ V.leftIdx) :
     Real.log (evalAt ρ r) ∉ Submodule.span ℚ (expVal r '' V.expIdx) := by
@@ -741,7 +741,7 @@ theorem log_not_mem_span {V : World} {r : ℝ} (hr : 0 < r) (hV : NoPureRelation
   obtain ⟨v, hv, hdv⟩ := ((prime_of_inA hρ).dvd_finsetProd_iff _).mp hdvd
   exact hρV (expPoly_eq (hc hv) hρ ((prime_of_inA hρ).dvd_of_dvd_pow hdv))
 
-/-- Edge lemma 1.1 (1) (no SC): a base step adds an independent exponent. -/
+/-- Edge lemma (Lemma 14.7) (1) (no SC): a base step adds an independent exponent. -/
 theorem edge_base {V W : World} {ρ : MvPolynomial ℕ ℤ} (hstep : BaseStep V W ρ) {r : ℝ} (hr : 1 < r)
     (hV : NoPureRelation V r) : expVal r (Sum.inr ρ) ∉ V.expSpan r := by
   obtain ⟨hρV, hWL, hWR⟩ := hstep
@@ -814,7 +814,7 @@ def IsAI (A B : World) (r : ℝ) : Prop :=
   Algebra.trdeg ℚ (B.K r) = Algebra.trdeg ℚ (A.K r) ∧
     Module.rank ℚ (B.expSpan r) = Module.rank ℚ (A.expSpan r) + 1
 
-/-! ## Helpers: the classification (Lemma 1.2 (a)) in natural numbers -/
+/-! ## Helpers: the classification (Lemma 14.8 (a)) in natural numbers -/
 
 theorem genVars_index {V W : World} {l : ℕ} (h : IndexStep V W l) :
     W.genVars = insert (Sum.inl l) V.genVars := by
@@ -1023,7 +1023,7 @@ theorem free_step {V W : World} (hs : (∃ l, IndexStep V W l) ∨ (∃ ρ, Base
     rw [tN_cast]
     exact Cardinal.mk_insert_le.trans (by gcongr; exact free_card_le hVF)
 
-/-- Lemma 1.2 (a), with SC: a construction from the start world has at most one AI step. -/
+/-- Lemma 14.8 (a), with SC: a construction from the start world has at most one AI step. -/
 theorem at_most_one_AI (hSC : SchanuelConjecture) {r : ℝ} (hr : 1 < r) (chain : List World)
     (hstart : chain.head? = some start)
     (hchain : chain.IsChain (fun A B ↦ (∃ l, IndexStep A B l) ∨ (∃ ρ, BaseStep A B ρ)))
@@ -1112,7 +1112,7 @@ theorem free_of_trdeg (W : World) {r : ℝ} (hr : 1 < r)
   rw [← tN_cast, ← dN_cast] at h
   exact_mod_cast h
 
-/-- Lemma 1.2 (b): freeness gives `r` transcendental and independent exponents. -/
+/-- Lemma 14.8 (b): freeness gives `r` transcendental and independent exponents. -/
 theorem Free.transcendental {W : World} {r : ℝ} (h : W.Free r) : Transcendental ℚ r := by
   have ht := AlgebraicIndependent.transcendental h ⟨Sum.inl 0, inl0_mem W⟩
   simp only [genVal] at ht

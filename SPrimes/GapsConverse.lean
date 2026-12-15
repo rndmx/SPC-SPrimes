@@ -56,7 +56,7 @@ lemma eventually_not_dvd_of_finite {g : ℕ+ → ℕ} {q : ℕ} (hfin : {n : ℕ
 
 /-- Theorem 5.1 (iii) for arbitrary maps `X, Y, h : ℕ+ → ℕ+`: if `r ∤ F(n)` for all large `n`,
 then every prime divides only finitely many values of `F = Φ_r(X^h, Y^h)`, and `F(n) → ∞`
-(rigidity in the sense of Remark 2.3). -/
+(rigidity in the sense of Remark 2.4). -/
 theorem thm_5_1_maps_iii {r : ℕ} (hr : r.Prime) (X Y h : ℕ+ → ℕ+)
     (hcop : ∀ n, Nat.Coprime (X n) (Y n))
     (hv : Tendsto (fun n => (h n : ℕ).factorization r) atTop atTop)
@@ -101,7 +101,7 @@ theorem thm_5_1_maps_iii {r : ℕ} (hr : r.Prime) (X Y h : ℕ+ → ℕ+)
         Nat.pow_le_pow_right hr.pos (by omega)
       omega
 
-/-- Example after Theorem 5.1: `6^{h(n)} + 1` is rigid in the sense of Remark 2.3 for every map
+/-- Example after Theorem 5.1: `6^{h(n)} + 1` is rigid in the sense of Remark 2.4 for every map
 `h : ℕ+ → ℕ+` with `v_2(h(n)) → ∞`. -/
 theorem six_pow_maps (h : ℕ+ → ℕ+)
     (hv : Tendsto (fun n => (h n : ℕ).factorization 2) atTop atTop) :

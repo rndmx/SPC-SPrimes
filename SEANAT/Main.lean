@@ -277,11 +277,11 @@ theorem step (hSC : SchanuelConjecture) (G : NatFun) : Sp G ≠ Sp (input ^ G) :
     · exact pureCase hSC hp hc
     · exact theoremG hSC hp
 
-/-- Reduction (Section 14.7, with Theorem E'): to `Sp(G) ≠ Sp(x^G)`. -/
+/-- Reduction (Section 14.7, with Theorem E): to `Sp(G) ≠ Sp(x^G)`. -/
 theorem cor2 (hSC : SchanuelConjecture) (hstep : ∀ G : NatFun, Sp G ≠ Sp (input ^ G))
     {f f' : NatFun} (h : f ≠ f') : Sp f ≠ Sp f' := by
   intro heq
-  -- By Theorem E', equal spectra have the same sub-expressions g with g(1) ≥ 2.
+  -- By Theorem E, equal spectra have the same sub-expressions g with g(1) ≥ 2.
   have key : ∀ {F F' : NatFun}, Sp F = Sp F' → ∀ g, 2 ≤ value g 1 → SubExpr g F' → SubExpr g F := by
     intro F F' hFF g hg hgF
     by_contra hn

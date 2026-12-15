@@ -53,3 +53,9 @@ import SPrimes.PadicCor
 import SPrimes.ExtraKnuthArrows
 import SPrimes.ExtraBurnsideZpSets
 import SPrimes.Factorization
+import SPrimes.RemarksFifteen
+import SPrimes.RemarksDepth
+import SPrimes.RemarksFactorization
+import SPrimes.RemarksZhat
+import SPrimes.RemarksTopElev
+import SPrimes.RemarksKnuthSearch

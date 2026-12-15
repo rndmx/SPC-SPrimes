@@ -10,3 +10,10 @@ import SEANAT.TheoremE
 import SEANAT.TheoremG
 import SEANAT.PureCase
 import SEANAT.Main
+import SEANAT.PointsBasic
+import SEANAT.PointsCriterion
+import SEANAT.PointsExamples
+import SEANAT.PureGeneral
+import SEANAT.PureStatements
+import SEANAT.StepsExtra
+import SEANAT.PrelimStatements

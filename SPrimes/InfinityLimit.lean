@@ -1,7 +1,7 @@
 import SPrimes.InfinityBoundary
 
 /-!
-# Section 10.3 (paper v65): the projective limit `I ⊔ Ẑ`
+# Section 10.3: the projective limit `I ⊔ Ẑ`
 
 The quotients of `I` by the relations of Proposition 10.8 form a projective system over the directed
 set `QPair` of pairs `(i₀, P)` with `λ(P) ∣ P` and `i₀ ≥ max_q v_q(P)` (ordered by refinement:

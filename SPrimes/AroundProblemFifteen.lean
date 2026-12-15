@@ -2,7 +2,7 @@ import SPrimes.RigidExamples
 import SPrimes.Transfer
 
 /-!
-# Example `ex:fifteen` (paper v44, Introduction): fifteen rigid natural functions
+# Example `ex:fifteen` (Introduction): fifteen rigid natural functions
 
 Each function `g : ℕ+ → ℕ` is shown to be a natural function (`IsNatFn g`) and rigid
 (`IsRigid (pf g)`), by Theorem `thm:K`(iii) (`phiFn_isRigid` and its corollaries `rigid_two`,

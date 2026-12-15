@@ -1,7 +1,7 @@
 import SPrimes.AroundProblemKnuth
 
 /-!
-# Knuth arrows of every order (paper v68, Section 13, paragraph "Knuth arrows")
+# Knuth arrows of every order (Section 13, paragraph "Knuth arrows")
 
 `knuthArrow b k N = b ↑^k N` for `k ≥ 1`: `b ↑^1 M = b ^ M`, `b ↑^k 0 = 1`, and
 `b ↑^(k+1) (N+1) = b ↑^k (b ↑^(k+1) N)`, so that `b ↑^k 1 = b` (the paper's normalization) for `k ≥ 1`.

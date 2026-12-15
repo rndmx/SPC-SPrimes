@@ -2,7 +2,7 @@ import SPrimes.AroundProblemRcyc
 import SPrimes.TableCheck
 
 /-!
-# The computation over 8325 triples (paper v44, Section 13, "A computation"): checker
+# The computation over 8325 triples (Section 13, "A computation"): checker
 
 A polynomial `Q = a₀ + a₁ y + ⋯` is a coefficient list `[a₀, a₁, …]` (`polyOfList`).
 A certificate `(p, N, T)` for a triple `(Q, b, r)` asserts `p > 1`, `N, T ≥ 1`,

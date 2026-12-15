@@ -2,7 +2,7 @@ import SPrimes.AroundProblemBasic
 import Mathlib.Analysis.Polynomial.Basic
 
 /-!
-# Proposition 13.1 (`prop:R`), the case `r = 2`, and statement (A) (paper v44, Section 13)
+# Proposition 13.1 (`prop:R`), the case `r = 2`, and statement (A) (Section 13)
 
 For `Q ∈ ℤ[y]`, `b ≥ 2` and a prime `r`, the map is `n ↦ Q(b ^ (r ^ n))`, `n ∈ ℕ+`.
 `ω = omega r b ∈ ℤ_[r]` is the limit of `b ^ (r ^ n)` (file `AroundProblemBasic`).

@@ -1,7 +1,7 @@
 import SPrimes.InfinityBurnside
 
 /-!
-# Evaluation at `Z/p`-sets (paper v68, Section 10, Proposition `prop:burnside`), the paper's route
+# Evaluation at `Z/p`-sets (Section 10, Proposition `prop:burnside`), the paper's route
 
 For a group `G` of prime order `p` (here `G = Z/p`, written multiplicatively) and a finite `G`-set `X`,
 `τ(X)` is the number of elements and `φ(X)` the number of fixed points.
@@ -405,7 +405,7 @@ namespace SPrimes
 
 open ZpSets
 
-/-- Proposition 10.14 (`prop:burnside`), by the paper's route: evaluation of `E` on the `Z/p`-set
+/-- Proposition 10.15 (`prop:burnside`), by the paper's route: evaluation of `E` on the `Z/p`-set
 `{1, …, n} ⊔ Z/p` and formula (eq:burnside). At the root `τ(n) = f(n + p)` and `f(n + p) ≡ φ(n) (mod p)`;
 `τ - φ` is a non-negative multiple of `p`. -/
 theorem prop_burnside_Zp {p : ℕ} (hp : p.Prime) (E : Expr) (n : ℕ+) :

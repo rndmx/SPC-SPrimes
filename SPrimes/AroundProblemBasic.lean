@@ -2,11 +2,11 @@ import SPrimes.RigidFamilies
 import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
-# Around Problem 1: rigid maps and the `r`-adic limit `ω` (paper v44, Remark 2.3 and Section 13)
+# Around Problem 1: rigid maps and the `r`-adic limit `ω` (Remark 2.4 and Section 13)
 
-* `IsRigidMap`: Definition 2.2 applied verbatim to a map `f : ℕ+ → ℕ` with `f(n) → ∞`
+* `IsRigidMap`: Definition 2.3 applied verbatim to a map `f : ℕ+ → ℕ` with `f(n) → ∞`
   (Remark `rem:rigmap`).
-* `infinite_composite_of_not_rigidMap`: Proposition 2.4(a) for such maps.
+* `infinite_composite_of_not_rigidMap`: Proposition 2.5(a) for such maps.
 * `isRigid_iff_isRigidMap`: for a non-constant natural function both notions agree.
 * `IsOmega r b ω`: `b ^ (r ^ n) ≡ ω (mod r ^ (n+1))` in `ℤ_[r]` for every `n`;
   `omega r b` is the (unique) such element: the limit of `b ^ (r ^ n)` in `ℤ_[r]`.
@@ -21,11 +21,11 @@ open Filter Polynomial
 
 /-! ### Rigid maps (Remark rem:rigmap) -/
 
-/-- Definition 2.2 applied to a map `f : I → ℕ` with `f(n) → ∞` (Remark `rem:rigmap`). -/
+/-- Definition 2.3 applied to a map `f : I → ℕ` with `f(n) → ∞` (Remark `rem:rigmap`). -/
 def IsRigidMap (f : ℕ+ → ℕ) : Prop :=
   Tendsto f atTop atTop ∧ ∀ p : ℕ, p.Prime → {n : ℕ+ | p ∣ f n}.Finite
 
-/-- Proposition 2.4(a) for maps with `f(n) → ∞` (Remark `rem:rigmap`): if a prime divides
+/-- Proposition 2.5(a) for maps with `f(n) → ∞` (Remark `rem:rigmap`): if a prime divides
 infinitely many values, infinitely many values are composite. -/
 theorem infinite_composite_of_not_rigidMap {f : ℕ+ → ℕ} (hf : Tendsto f atTop atTop)
     (hnr : ¬ IsRigidMap f) : {n : ℕ+ | 1 < f n ∧ ¬ (f n).Prime}.Infinite := by
@@ -49,7 +49,7 @@ theorem infinite_composite_of_not_rigidMap {f : ℕ+ → ℕ} (hf : Tendsto f at
   · exact hp.ne_one h
   · omega
 
-/-- For a non-constant natural function, rigidity (Definition 2.2) is rigidity of the map. -/
+/-- For a non-constant natural function, rigidity (Definition 2.3) is rigidity of the map. -/
 theorem isRigid_iff_isRigidMap {f : ℕ+ → ℕ+} (hf : SPCL.IsNatural f) (hnc : ¬ ∃ c, ∀ n, f n = c) :
     IsRigid f ↔ IsRigidMap (fun n => (f n : ℕ)) := by
   have hsm := hf.strictMono_of_not_const hnc

@@ -1,7 +1,7 @@
 import SPrimes.Transfer
 
 /-!
-# Section 10 (paper v65): index and period of a modulus
+# Section 10: index and period of a modulus
 
 * `lamIt j m` is `λ^{(j)}(m)`, `maxv n = max_q v_q(n)`.
 * Definition 10.1 (`def:index`): `iota m` and `period m` (`Π(m)` in the paper).

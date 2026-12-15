@@ -2,7 +2,7 @@ import SEANAT.LemmaW
 import SEANAT.Tower
 
 /-!
-# Theorem E with `N = 1`: base (Prop E), ending (separation, Lemma P, Theorem D'), Theorem E'
+# Theorem E with `N = 1`: base (Prop E), ending (separation, Lemma P, Theorem D), Theorem E
 (Section 14.4 of the paper)
 -/
 

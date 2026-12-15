@@ -2,7 +2,7 @@ import SEANAT.TheoremG
 
 /-!
 # The pure case: `Sp(G) ≠ Sp(x^G)` for `G` pure and non-constant (Section 14.6 of the paper:
-Lemma R, Lemma T', Proposition S, Theorem H*, Corollary A, H3 = Lemma W instance, Lemma ADM, H3', H4)
+Lemma R, Lemma T, Proposition S, Theorem H, Corollary A, H3 = Lemma W instance, Lemma ADM, Theorem pure)
 -/
 
 namespace SEANAT
@@ -74,7 +74,7 @@ theorem eq_zero_of_indep_of_rat {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i
     omega
   · exact hvS i hi
 
-/-- Lemma T' (Lemma 14.29; no SC). For `P ∈ (ℝ_{>0})^(n+1)` and `Λ = {v : P^v ∈ ℚ}` of rank `λ`:
+/-- Lemma T (Lemma 14.29; no SC). For `P ∈ (ℝ_{>0})^(n+1)` and `Λ = {v : P^v ∈ ℚ}` of rank `λ`:
 `trdeg ℚ(P) ≤ n + 1 - λ`. -/
 theorem lemmaT'_bound {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i, 0 < Pt i) (lam : ℕ)
     (hlam : Module.rank ℤ (AddSubgroup.closure
@@ -151,7 +151,7 @@ theorem lemmaT'_bound {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i, 0 < Pt i
   rw [htr]
   exact_mod_cast (by omega : Fintype.card S ≤ n + 1 - lam)
 
-/-! ## Lemma R (radicals) and Lemma T' (2) (Lemmas 14.28, 14.29) -/
+/-! ## Lemma R (radicals) and Lemma T (2) (Lemmas 14.28, 14.29) -/
 
 /-- `P^u = ∏ P_i^(u_i)`. -/
 def pw {n : ℕ} (Pt : Fin (n + 1) → ℝ) (u : Fin (n + 1) → ℤ) : ℝ := ∏ i, Pt i ^ (u i : ℝ)
@@ -389,7 +389,7 @@ theorem algIndep_of_pow {κ : Type} [Finite κ] (S R : κ → ℝ) (d : ℕ) (hS
     rw [hcomp]; exact hind
   exact hR'.cardinalMk_le_trdeg
 
-/-- Lemma T' (2), abstract form. -/
+/-- Lemma T (2), abstract form. -/
 theorem exists_rat_ratio_of_rel {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (x : ι → ℝ) (hx : ∀ i, 0 < x i) (R : κ → ℝ) (hR : ∀ j, 0 < R j)
     (hind : AlgebraicIndependent ℚ R) (d : ℕ) (hd : 0 < d) (q : ι → ℚ) (γ : ι → κ → ℤ)
@@ -462,7 +462,7 @@ theorem exists_rat_ratio_of_rel {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fi
   have := (Fintype.linearIndependent_iff.mp hlin) (fun i ↦ a i.1) hsum ⟨i0, rfl⟩
   exact ha i0 this
 
-/-- Lemma T' with equality: the decomposition `(P^α)^d = q · R^γ`. -/
+/-- Lemma T with equality: the decomposition `(P^α)^d = q · R^γ`. -/
 theorem lemmaT'_decomp {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i, 0 < Pt i) (lam : ℕ)
     (hlam : Module.rank ℤ (AddSubgroup.closure
       {v : Fin (n + 1) → ℤ | ∃ q : ℚ, (∏ i, Pt i ^ (v i : ℝ)) = q}) = lam)
@@ -574,7 +574,7 @@ theorem lemmaT'_decomp {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i, 0 < Pt 
     refine ⟨d.toNat, by omega, q, fun j ↦ c (Sum.inr j), ?_⟩
     rw [← zpow_natCast, Int.toNat_of_nonneg (by omega), hq]
 
-/-- Lemma T' (2) (Lemma 14.29; no SC): if `trdeg ℚ(P) = n + 1 - λ`, a non-trivial
+/-- Lemma T (2) (Lemma 14.29; no SC): if `trdeg ℚ(P) = n + 1 - λ`, a non-trivial
 rational relation between values `P^(α_i)` forces two of them to have a rational ratio. -/
 theorem lemmaT'_two {n : ℕ} (Pt : Fin (n + 1) → ℝ) (hP : ∀ i, 0 < Pt i) (lam : ℕ)
     (hlam : Module.rank ℤ (AddSubgroup.closure
@@ -677,11 +677,11 @@ theorem lemma0_a {r : ℝ} (hrθ : Real.exp (Real.exp (-1)) < r) {m : ℝ} (hm :
   rw [← Real.log_lt_log_iff hm (Real.rpow_pos_of_pos hr0 m), Real.log_rpow hr0]
   nlinarith
 
-/-- Lemma 0 (a), prime bases: `m < p^m` for `p ≥ 2`. -/
+/-- Lemma 14.26 (a), prime bases: `m < p^m` for `p ≥ 2`. -/
 theorem lemma0_a_prime {p : ℝ} (hp : 2 ≤ p) {m : ℝ} (hm : 0 < m) : m < p ^ m :=
   lemma0_a (lt_of_lt_of_le theta_lt_two hp) hm
 
-/-- Lemma 0 (d): `G(r) < q`. -/
+/-- Lemma 14.26 (c): `G(r) < q`. -/
 theorem lemma0_d {G : NatFun} {q : ℕ} {r : ℝ} (hrθ : Real.exp (Real.exp (-1)) < r)
     (hcross : r ^ value G r = q) : value G r < q := by
   have hr0 : 0 < r := lt_trans (Real.exp_pos _) hrθ
@@ -692,7 +692,7 @@ theorem evalAt_expo_pos (l : ℕ) {r : ℝ} (hr : 0 < r) : 0 < evalAt (expo l) r
   rw [hm, evalAt, aeval_monomial, map_one, one_mul]
   exact Finset.prod_pos fun i _ ↦ pow_pos (tau_pos i hr) _
 
-/-- Lemma 0 (b): for a pure variable `X_l`, `q_l(t) < t_l`. -/
+/-- Lemma 14.26 (a): for a pure variable `X_l`, `q_l(t) < t_l`. -/
 theorem lemma0_b {r : ℝ} (hrθ : Real.exp (Real.exp (-1)) < r) {l : ℕ} (hl : 1 ≤ l)
     (hpure : base l = X 0 ∨ ∃ p : ℕ, p.Prime ∧ base l = C (p : ℤ)) :
     evalAt (expo l) r < tau l r := by
@@ -1671,7 +1671,7 @@ namespace SEANAT
 open MvPolynomial
 noncomputable section
 
-/-- The setting of Theorem H* (Theorem 14.31): `G` pure, `W = W_G`, `q` prime, `r > θ`, `r^(G(r)) = q`. -/
+/-- The setting of Theorem H (Theorem 14.31): `G` pure, `W = W_G`, `q` prime, `r > θ`, `r^(G(r)) = q`. -/
 structure HCtx (G : NatFun) (W : World) (q : ℕ) (r : ℝ) : Prop where
   pure : IsPure G
   world : IsPure.IsWorldOf' G W
@@ -2160,7 +2160,7 @@ theorem key (hSC : SchanuelConjecture) {κ : Type} [Fintype κ] (σ : κ → ℕ
     _ ≤ ((Fintype.card κ + Ps.card : ℕ) : Cardinal) := by
       exact_mod_cast (show Fintype.card κ + Y.card + 1 ≤ Fintype.card κ + Ps.card by omega)
 
-/-- DEC (Lemma T' setup, from SC): every coordinate has a power equal to a rational times a
+/-- DEC (Lemma T setup, from SC): every coordinate has a power equal to a rational times a
 Laurent monomial in a transcendence basis. -/
 theorem dec (hSC : SchanuelConjecture) {κ : Type} [Fintype κ] (σ : κ → ℕ)
     (hσ : ∀ k, σ k ∈ insert 0 W.L) (hind : AlgebraicIndependent ℚ (fun k => tau (σ k) r))
@@ -2452,7 +2452,7 @@ include h
 theorem hsLx_sub : hsLx W ⊆ W.L := Finset.filter_subset _ _
 theorem hsLp_sub (p : ℕ) : hsLp W p ⊆ W.L := Finset.filter_subset _ _
 
-/-- Step of the proof of Theorem H*: if the relations of the bases are trivial identities, `A = A'`. -/
+/-- Step of the proof of Theorem H: if the relations of the bases are trivial identities, `A = A'`. -/
 theorem reduce {A A' : ℕ →₀ ℕ} (hA : ∀ j ∈ A.support, j ∈ insert 0 W.L)
     (hA' : ∀ j ∈ A'.support, j ∈ insert 0 W.L) (hx : hsFx W G A A' 0 = 0)
     (k : ℕ → ℚ) (hp : ∀ p, hsFp W A A' p (k p) = 0) : A = A' := by
@@ -2564,7 +2564,7 @@ theorem monoInM {κ : Type} [Fintype κ] (σ : κ → ℕ) (hdec : ∀ j ∈ ins
   intro j hj
   exact hsInM_pow hR (hdec j (hA j hj)) _
 
-/-- Step of the proof of Theorem H*: `0 ≤ E_A(r) < G(r)` when `A(t) < q`. -/
+/-- Step of the proof of Theorem H: `0 ≤ E_A(r) < G(r)` when `A(t) < q`. -/
 theorem ex_bounds {A : ℕ →₀ ℕ} (hA : ∀ j ∈ A.support, j ∈ insert 0 W.L)
     (hq : evalAt (monomial A (1 : ℚ)) r < q) : 0 ≤ hsEx W r A ∧ hsEx W r A < value G r := by
   have hexp : ∀ l ∈ W.L, 0 ≤ evalAt (expo l) r := fun l _ => (evalAt_expo_pos l h.r0).le
@@ -2665,7 +2665,7 @@ theorem hstar_step (hSC : SchanuelConjecture) {κ : Type} [Fintype κ] (σ : κ 
       · exact h.good_zero n
       · exact h.good_expoM (h.hsLp_sub p hl) (hlt l hd)
 
-/-- Theorem H* (Theorem 14.31), for the monomials of `W_G`: under SC the values at `r` of distinct
+/-- Theorem H (Theorem 14.31), for the monomials of `W_G`: under SC the values at `r` of distinct
 monomials of `W_G` of value `< q` are `ℚ`-linearly independent. Induction on a bound `N` of the
 indices (in place of the height of 2.4: the indices of `q_l` are `< l`). -/
 theorem hstar (hSC : SchanuelConjecture) {κ : Type} [Fintype κ] (σ : κ → ℕ)
@@ -3190,7 +3190,7 @@ theorem value_pcConst (n : ℕ) {s : ℝ} (hs : 0 < s) : value (pcConst n) s = n
   | zero => simp [pcConst, value_one' hs]
   | succ n ih => rw [pcConst, value_add _ _ hs, ih, value_one' hs]; push_cast; ring
 
-/-- H3' + H4 at a crossing: no `f ≠ G` with `f(r) = G(r)`. -/
+/-- Theorem pure (Theorem 14.35) at a crossing: no `f ≠ G` with `f(r) = G(r)`. -/
 theorem pc_core (hSC : SchanuelConjecture) {G : NatFun} (hG : IsPure G)
     (hnc : ¬ ∃ c : ℕ, ∀ s, 0 < s → value G s = c) {q : ℕ} (hq : q.Prime) {r : ℝ}
     (hrθ : Real.exp (Real.exp (-1)) < r) (hcross : r ^ value G r = q)
@@ -3334,12 +3334,12 @@ noncomputable section
 -- The hypothesis `hnc` ("G non-constant") is needed: without it the statement is false,
 -- see `corollaryA_counterexample` (`G = 1 + 1`, `r = √3`, world `start`).
 -- Route of the proof of Corollary A (Corollary 14.32; same notions as the paper).
--- (1) Theorem H* is proved only for the monomials of `W_G` (`HCtx.hstar`), with a single SC
+-- (1) Theorem H is proved only for the monomials of `W_G` (`HCtx.hstar`), with a single SC
 --     application per finite prime set `Π` inside the world `W_G` itself (`HCtx.propS`, logs of the
 --     primes adjoined); no auxiliary world `W*` is built.
--- (2) The rank equality of Lemma T' is replaced by a decomposition statement (`HCtx.dec`): each
+-- (2) The rank equality of Lemma T is replaced by a decomposition statement (`HCtx.dec`): each
 --     coordinate power is a rational times a Laurent monomial in a transcendence basis (from SC);
---     the abstract ratio lemma `exists_rat_ratio_of_rel` (Lemma T'(2)) is used for one step.
+--     the abstract ratio lemma `exists_rat_ratio_of_rel` (Lemma T(2)) is used for one step.
 -- (3) The induction runs on a bound `N` for the indices (the indices of `q_l` are `< l`)
 --     instead of on the height.
 -- (4) Corollary A then follows directly for `W_G`: `Λ = 0` by Prop S(i) + H* + a maximal-variable
@@ -3352,14 +3352,14 @@ theorem corollaryA (hSC : SchanuelConjecture) {G : NatFun} (hG : IsPure G)
     ∀ W, IsPure.IsWorldOf' G W → World.NoPureRelation W r :=
   corollaryA' hSC hG hnc hq hrθ hcross
 
--- Proof of the pure case (Theorem 14.35; H3/H3'/H4). The crossing `r` is chosen by the
+-- Proof of the pure case (Theorem 14.35). The crossing `r` is chosen by the
 -- intermediate value theorem on `[C + 3, q]` (`C` = sum of the coefficients of `P(G)`), with `q` a
 -- prime above `(C+3)^(G(C+3))`; `m*` is a nonconstant monomial of `P(G)` of maximal value at `r`, so
 -- `G(r) ≤ C·m*(r) < r^(m*(r))`. H3 is the instance `pcData` of `WData.lemmaW` (fully proved in
--- LemmaW.lean) on `W⁻ = W_G + {q}`, with hypothesis (W2) from Corollary A's machinery
--- (`HCtx.pc_W2`) and admissibility by criterion (C2). H3': Lemma ADM (contrapositive) shows that
+-- LemmaW.lean) on `W⁻ = W_G + {q}`, with hypothesis (W2) from Corollary As machinery
+-- (`HCtx.pc_W2`) and admissibility by criterion (C2). Lemma ADM (contrapositive) shows that
 -- the world of a partner `f` has no base `q` and not the index `x^(m*)`, so `W_f ∪ W⁻` is
--- admissible; `NoPureRelation` and `eq_of_noPure` give `P f = P G`. H4: the constant `q`
+-- admissible; `NoPureRelation` and `eq_of_noPure` give `P f = P G`. The constant `q`
 -- (`pcConst (q - 1)`) is a partner of `x^G` at `r`.
 /-- The pure case. Assume SC. If `G` is pure and not constant, then `Sp(G) ≠ Sp(x^G)`. -/
 theorem pureCase (hSC : SchanuelConjecture) {G : NatFun} (hG : IsPure G)

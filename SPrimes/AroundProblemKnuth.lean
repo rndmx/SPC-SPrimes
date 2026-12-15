@@ -1,7 +1,7 @@
 import SPrimes.AroundProblemBasic
 
 /-!
-# Knuth arrows (paper v44, Section 13, paragraph "Knuth arrows")
+# Knuth arrows (Section 13, paragraph "Knuth arrows")
 
 `knuthTower b N = b ↑↑ N` (`b ↑↑ 0 = 1`, `b ↑↑ (N+1) = b ^ (b ↑↑ N)`, so `b ↑↑ 1 = b`).
 

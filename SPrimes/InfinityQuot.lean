@@ -1,7 +1,7 @@
 import SPrimes.InfinityIndex
 
 /-!
-# Section 10.3 (paper v65): finite quotients of `(I, +, ×, ∧)`
+# Section 10.3: finite quotients of `(I, +, ×, ∧)`
 
 * `PairRel i₀ P`: the relation `n = n'` or (`n, n' ≥ i₀` and `n ≡ n' (mod P)`).
 * `IsCongr r`: `r` is an equivalence relation compatible with `+`, `×`, `∧`.

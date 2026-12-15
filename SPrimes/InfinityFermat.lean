@@ -1,10 +1,10 @@
 import SPrimes.InfinityBoundary
 
 /-!
-# Section 10.3 (paper v65): the examples after Proposition 10.11
+# Section 10.3: the examples after Proposition 10.12
 
 * `fermat_at_infinity`: for the Fermat function `F_n = Φ_2(2^{2^n}, 1)`, `\hat F(μ)_2 = 1` and `\hat F(μ)` is a
-  unit of `Ẑ` for every `μ` (Example 2.5 read at infinity).
+  unit of `Ẑ` for every `μ` (Example 2.7 read at infinity).
 * `npow_at_infinity`: for `F(n) = n^{2^n} + 1`, `\hat F(μ)_2 = 2` if `μ_2` is odd and `1` if `μ_2` is even.
 -/
 

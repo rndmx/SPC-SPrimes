@@ -1,7 +1,7 @@
 import SPrimes.AroundProblemR
 
 /-!
-# Proposition 13.2 (`prop:Rcyc`) and its consequences (paper v44, Section 13)
+# Proposition 13.2 (`prop:Rcyc`) and its consequences (Section 13)
 
 `f(n) = Φ_d(b ^ (r ^ n))`, `r` prime, `b ≥ 2`, `d ≥ 2`, `r ∣ d`, `d = r ^ a d'` with `r ∤ d'`;
 here `a = d.factorization r` and `d' = ordCompl[r] d`. `ω = omega r b ∈ ℤ_[r]`.

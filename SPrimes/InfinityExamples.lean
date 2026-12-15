@@ -4,13 +4,13 @@ import SPrimes.Pepin
 import SPrimes.AroundProblemBasic
 
 /-!
-# Section 10 (paper v65): Examples 10.6 (`ex:eleven`) and 10.7 (`ex:six`)
+# Section 10: Examples 10.6 (`ex:eleven`) and 10.7 (`ex:six`)
 
 * `iota_five`, `iota_ten`, `iota_eleven`: `ι(5) = 2`, `ι(10) = 2`, `ι(11) = 2`, `λ(10) = 4`.
 * Example 10.6: `ex_eleven_*` for `h(n) = (2^{2^n}+9)^n`, `f = Φ_5(4^h)`.
 * Example 10.7: `ex_six` (`ι(F_K) = 2^K` and `F_K ∣ 6^{2^{n}}+1` at `n = ι(F_K) - 1`),
   and `IsRigid.lt_iota_of_dvd` (a prime dividing a value at `n` of a rigid function has `n < ι(p)`).
-* The remark after Proposition 10.11: `ex_eleven_mod_25` (`f(1) ≡ 21 (mod 25)`).
+* The remark after Proposition 10.12: `ex_eleven_mod_25` (`f(1) ≡ 21 (mod 25)`).
 -/
 
 namespace SPrimes
@@ -139,8 +139,8 @@ theorem ex_eleven_gap_sharp : (hE 1 : ℕ).factorization 5 < 1 ∧ (1 : ℕ) < i
   refine ⟨?_, by norm_num⟩
   rw [Nat.factorization_eq_zero_of_not_dvd (by norm_num)]; norm_num
 
-/-- Remark after Proposition 10.11: `f(1) ≡ 21 (mod 25)` for `f = Φ_5(4^h)`, so the condition
-`n ≥ ι(r)` of Proposition 10.11(a) cannot be dropped. -/
+/-- Remark after Proposition 10.12: `f(1) ≡ 21 (mod 25)` for `f = Φ_5(4^h)`, so the condition
+`n ≥ ι(r)` of Proposition 10.12(a) cannot be dropped. -/
 theorem ex_eleven_mod_25 : fEleven 1 ≡ 21 [MOD 25] := by
   unfold fEleven phiFn
   rw [hE_one]

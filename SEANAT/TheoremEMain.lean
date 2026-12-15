@@ -2,8 +2,8 @@ import SEANAT.LemmaP
 import SEANAT.PropEb
 
 /-!
-# Theorem E: `separation` (Corollary 14.17), Lemma P (Lemma 14.18), Theorem D' (Theorem 14.19),
-Theorem E' (Theorem 14.20)
+# Theorem E: `separation` (Corollary 14.17), Lemma P (Lemma 14.18), Theorem D (Theorem 14.19),
+Theorem E (Theorem 14.20)
 -/
 
 namespace SEANAT
@@ -62,7 +62,7 @@ theorem lemmaP {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
     ∃ w, TFree k w ∧ value w r = value u r ^ value v r ∧ (w = u ^ v ∨ SubExpr f' w) :=
   lemmaP_proof hf' hr hTf' hcross hu hTu hTv
 
-/-- Theorem D' (Theorem 14.19). -/
+/-- Theorem D (Theorem 14.19). -/
 theorem theoremD' {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
     (hr : 1 < r) (hTf' : TFree k f') (hcross : value (input ^ V k) r = value f' r) (h : NatFun) :
     ∃ w, TFree k w ∧ value w r = value h r ∧ (TFree k h → w = h) ∧ (¬ TFree k h → SubExpr f' w) := by
@@ -133,7 +133,7 @@ theorem theoremD' {f' : NatFun} (hf' : 2 ≤ value f' 1) {k : ℕ} {r : ℝ}
       · exact (hsa hAT).trans (SubExpr.powBase _ _)
     · exact hs
 
-/-- Theorem E' (Theorem 14.20). Assume SC. If `f'(1) ≥ 2` and `f'` is not a sub-expression of `f`,
+/-- Theorem E (Theorem 14.20). Assume SC. If `f'(1) ≥ 2` and `f'` is not a sub-expression of `f`,
 then `Sp(f') ⊄ Sp(f)`. -/
 theorem theoremE (hSC : SchanuelConjecture) {f f' : NatFun} (hf' : 2 ≤ value f' 1)
     (hsub : ¬ SubExpr f' f) : ¬ Sp f' ⊆ Sp f := by

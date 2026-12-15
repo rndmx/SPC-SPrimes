@@ -4,16 +4,16 @@ import SPrimes.AroundProblemBasic
 import Mathlib.Topology.Instances.ZMod
 
 /-!
-# Section 10.3 (paper v65): points at infinity and the boundary function
+# Section 10.3: points at infinity and the boundary function
 
 * `Zhat`: `Ẑ = lim Z/mZ`, as the subring of compatible families in `∏_{m ∈ I} Z/mZ`
   (with the product topology of the discrete `Z/mZ`).
 * `pcomp p : Ẑ →+* ℤ_[p]`: the `p`-component `μ ↦ μ_p`.
 * `fhat hf μ`: the boundary function `\hat f` (`fhat_spec`, `exists_unique_fhat`,
   `fhat_continuous`, `fhat_tendsto`, `fhat_const`).
-* Proposition 10.10 (`prop:bdry`): `prop_bdry_a`, `prop_bdry_a_padic`, `prop_bdry_b`,
+* Proposition 10.11 (`prop:bdry`): `prop_bdry_a`, `prop_bdry_a_padic`, `prop_bdry_b`,
   `prop_bdry_b_rigid`, `prop_bdry_c`.
-* Proposition 10.11 (`prop:Kbdry`): `prop_Kbdry_a`, `prop_Kbdry_b_unit`, `prop_Kbdry_b_r`,
+* Proposition 10.12 (`prop:Kbdry`): `prop_Kbdry_a`, `prop_Kbdry_b_unit`, `prop_Kbdry_b_r`,
   `prop_Kbdry_rigid`.
 -/
 
@@ -246,14 +246,14 @@ theorem fhat_const {f : ℕ+ → ℕ+} (hf : IsNatural f) {c : ℕ+} (hc : ∀ n
   rw [fhat_spec hf μ m (rep μ (perP m) (iota m)) (lt_rep _ _ _).le (rep_cast _ _ _), hc]
   simp
 
-/-! ### Proposition 10.10 (`prop:bdry`) -/
+/-! ### Proposition 10.11 (`prop:bdry`) -/
 
 section bdry
 
 variable {f : ℕ+ → ℕ+} (hf : IsNatural f) (p : ℕ) [hp : Fact p.Prime]
 include hf
 
-/-- Proposition 10.10(a): `f(n) ≡ \hat f(\bar n) (mod p^n)` for `n ≥ ι(p)`. -/
+/-- Proposition 10.11(a): `f(n) ≡ \hat f(\bar n) (mod p^n)` for `n ≥ ι(p)`. -/
 theorem prop_bdry_a (n : ℕ+) (hn : iota p ≤ n) :
     (fhat hf ((n : ℕ) : Zhat)).1 (ppow p n) = ((f n : ℕ) : ZMod (ppow p n)) := by
   apply fhat_spec
@@ -261,7 +261,7 @@ theorem prop_bdry_a (n : ℕ+) (hn : iota p ≤ n) :
     rw [lem_index_b hp.out n.pos, max_eq_left hn]
   · simp
 
-/-- Proposition 10.10(a), read in `ℤ_p`. -/
+/-- Proposition 10.11(a), read in `ℤ_p`. -/
 theorem prop_bdry_a_padic (n : ℕ+) (hn : iota p ≤ n) :
     (p : ℤ_[p]) ^ (n : ℕ) ∣ ((f n : ℕ) : ℤ_[p]) - pcomp p (fhat hf ((n : ℕ) : Zhat)) := by
   have : ((f n : ℕ) : ℤ_[p]) - pcomp p (fhat hf ((n : ℕ) : Zhat)) =
@@ -276,7 +276,7 @@ lemma fhat_at_p (μ : Zhat) (n : ℕ+) (hn : iota p ≤ n)
     (fhat hf μ).1 (pP p) = ((f n : ℕ) : ZMod p) :=
   fhat_spec hf μ (pP p) n hn hμ
 
-/-- Proposition 10.10(b): `p` divides infinitely many values of `f` iff `p ∣ \hat f(μ)_p` for some `μ`. -/
+/-- Proposition 10.11(b): `p` divides infinitely many values of `f` iff `p ∣ \hat f(μ)_p` for some `μ`. -/
 theorem prop_bdry_b :
     {n : ℕ+ | p ∣ (f n : ℕ)}.Infinite ↔ ∃ μ : Zhat, (p : ℤ_[p]) ∣ pcomp p (fhat hf μ) := by
   simp only [dvd_pcomp_iff]
@@ -301,7 +301,7 @@ theorem prop_bdry_b :
     rw [hμ] at this
     exact (ZMod.natCast_eq_zero_iff _ _).mp this.symm
 
-/-- Proposition 10.10(c): `v_p(f(n)) → ∞` iff `\hat f(μ)_p = 0` for every `μ`. -/
+/-- Proposition 10.11(c): `v_p(f(n)) → ∞` iff `\hat f(μ)_p = 0` for every `μ`. -/
 theorem prop_bdry_c :
     Tendsto (fun n => (f n : ℕ).factorization p) atTop atTop ↔ ∀ μ : Zhat, pcomp p (fhat hf μ) = 0 := by
   constructor
@@ -333,7 +333,7 @@ theorem prop_bdry_c :
 
 end bdry
 
-/-- Proposition 10.10(b), last assertion: a non-constant natural function is rigid iff `\hat f(μ)` is a
+/-- Proposition 10.11(b), last assertion: a non-constant natural function is rigid iff `\hat f(μ)` is a
 unit of `Ẑ` for every `μ`. -/
 theorem prop_bdry_b_rigid {f : ℕ+ → ℕ+} (hf : IsNatural f) (hnc : ¬ ∃ c, ∀ n, f n = c) :
     IsRigid f ↔ ∀ μ : Zhat, IsUnit (fhat hf μ) := by
@@ -353,9 +353,9 @@ theorem prop_bdry_b_rigid {f : ℕ+ → ℕ+} (hf : IsNatural f) (hnc : ¬ ∃ c
     rw [dvd_pcomp_iff] at hμ
     exact (zhat_isUnit_iff _).mp (h μ) (pP p) hp hμ
 
-/-! ### Proposition 10.11 (`prop:Kbdry`) -/
+/-! ### Proposition 10.12 (`prop:Kbdry`) -/
 
-/-- The congruences of Proposition 10.11(a) for `Φ_r(x^H, y^H)` with `r^k ∣ H` and `H ≥ k + 1`. -/
+/-- The congruences of Proposition 10.12(a) for `Φ_r(x^H, y^H)` with `r^k ∣ H` and `H ≥ k + 1`. -/
 theorem phi_pow_mod {r : ℕ} (hr : r.Prime) {x y H k : ℕ} (hcop : Nat.Coprime x y)
     (hH : r ^ k ∣ H) (hHk : k + 1 ≤ H) :
     (r ∣ Phi r (x ^ H) (y ^ H) → Phi r (x ^ H) (y ^ H) ≡ r [MOD r ^ (k + 1)]) ∧
@@ -504,7 +504,7 @@ variable {r : ℕ} (hr : r.Prime) {X Y h : ℕ+ → ℕ+} (hX : IsNatural X) (hY
   (hv : Tendsto (fun n => (h n : ℕ).factorization r) atTop atTop)
 
 include hr hh hcop hv in
-/-- Proposition 10.11(a): for `n ≥ ι(r)`, `F(n) ≡ r (mod r^{n+1})` if `r ∣ F(n)` and
+/-- Proposition 10.12(a): for `n ≥ ι(r)`, `F(n) ≡ r (mod r^{n+1})` if `r ∣ F(n)` and
 `F(n) ≡ 1 (mod r^{n+1})` otherwise. -/
 theorem prop_Kbdry_a (n : ℕ+) (hn : iota r ≤ n) :
     (r ∣ phiFn r X Y h n → phiFn r X Y h n ≡ r [MOD r ^ ((n : ℕ) + 1)]) ∧
@@ -532,7 +532,7 @@ lemma phiF_val (n : ℕ+) : (pf (phiFn r X Y h) n : ℕ) = phiFn r X Y h n :=
 
 include hr hX hY hh hcop hv
 
-/-- Proposition 10.11(b), first assertion: `\hat F(μ)_p` is a unit of `ℤ_p` for every prime `p ≠ r`. -/
+/-- Proposition 10.12(b), first assertion: `\hat F(μ)_p` is a unit of `ℤ_p` for every prime `p ≠ r`. -/
 theorem prop_Kbdry_b_unit (μ : Zhat) (p : ℕ) [hp : Fact p.Prime] (hpr : p ≠ r) :
     IsUnit (pcomp p (fhat (phiF_isNatural hr hX hY hh hcop hv) μ)) := by
   rw [isUnit_pcomp_iff]
@@ -552,7 +552,7 @@ theorem prop_Kbdry_b_unit (μ : Zhat) (p : ℕ) [hp : Fact p.Prime] (hpr : p ≠
   have h4 := (hr.pow_dvd_iff_le_factorization (by have := hp.out.two_le; omega)).mp h3
   omega
 
-/-- Proposition 10.11(b), second assertion: `\hat F(μ)_r ∈ {1, r}`, and `\hat F(μ)_r = r` iff `r ∣ F(n)` for
+/-- Proposition 10.12(b), second assertion: `\hat F(μ)_r ∈ {1, r}`, and `\hat F(μ)_r = r` iff `r ∣ F(n)` for
 every `n ≥ ι(r)` with `n ≡ μ (mod Π(r))`. -/
 theorem prop_Kbdry_b_r (μ : Zhat) [Fact r.Prime] :
     (pcomp r (fhat (phiF_isNatural hr hX hY hh hcop hv) μ) = 1 ∨
@@ -616,7 +616,7 @@ theorem prop_Kbdry_b_r (μ : Zhat) [Fact r.Prime] :
       have hd := (hat n₀ hn₀.le (rep_cast _ _ _)).mpr (hall n₀ hn₀.le (rep_cast _ _ _))
       rw [if_pos hd]
 
-/-- Proposition 10.11, last assertion: if `F` is non-constant, `F` is rigid iff `\hat F(μ)_r = 1` for every
+/-- Proposition 10.12, last assertion: if `F` is non-constant, `F` is rigid iff `\hat F(μ)_r = 1` for every
 `μ`. -/
 theorem prop_Kbdry_rigid [Fact r.Prime] (hnc : ¬ ∃ c, ∀ n, pf (phiFn r X Y h) n = c) :
     IsRigid (pf (phiFn r X Y h)) ↔

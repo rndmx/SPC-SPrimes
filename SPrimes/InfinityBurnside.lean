@@ -1,12 +1,12 @@
 import SPrimes.InfinityIndex
 
 /-!
-# Section 10.5 (paper v65): evaluation at `Z/p`-sets
+# Section 10.5: evaluation at `Z/p`-sets
 
-Proposition 10.14 (`prop:burnside`): `prop_burnside`, and the example after it
+Proposition 10.15 (`prop:burnside`): `prop_burnside`, and the example after it
 (`burnside_example`).
 
-The paper proves Proposition 10.14 by evaluating the expression on the `Z/p`-set
+The paper proves Proposition 10.15 by evaluating the expression on the `Z/p`-set
 `{1, …, n} ⊔ Z/p` (formula (eq:burnside) for sets of maps). Here the same induction on the expression
 is carried out on the numbers `τ_x, φ_x` directly: at every node, `τ_x(n) = x(n + p)`,
 `φ_x(n) ≤ τ_x(n)` and `τ_x(n) ≡ φ_x(n) (mod p)`; at a node `y^z` the congruence follows from
@@ -19,7 +19,7 @@ open SPCL
 
 namespace Expr
 
-/-- The pair `(τ_x(n), φ_x(n))` of Proposition 10.14. -/
+/-- The pair `(τ_x(n), φ_x(n))` of Proposition 10.15. -/
 def tauPhi (p : ℕ) : Expr → ℕ → ℕ × ℕ
   | var, n => (n + p, n)
   | const a, _ => ((a : ℕ), (a : ℕ))
@@ -29,7 +29,7 @@ def tauPhi (p : ℕ) : Expr → ℕ → ℕ × ℕ
       (y.tauPhi p n).2 ^ (z.tauPhi p n).2 *
         (y.tauPhi p n).1 ^ (((z.tauPhi p n).1 - (z.tauPhi p n).2) / p))
 
-/-- The invariants of the induction in Proposition 10.14. -/
+/-- The invariants of the induction in Proposition 10.15. -/
 theorem tauPhi_spec {p : ℕ} (hp : p.Prime) (e : Expr) (n : ℕ+) :
     (e.tauPhi p n).1 = e.val ⟨n + p, by have := n.pos; omega⟩ ∧
     (e.tauPhi p n).2 ≤ (e.tauPhi p n).1 ∧
@@ -81,7 +81,7 @@ theorem tauPhi_spec {p : ℕ} (hp : p.Prime) (e : Expr) (n : ℕ+) :
 
 end Expr
 
-/-- Proposition 10.14 (`prop:burnside`): for an expression `E` of `f` and a prime `p`, the numbers
+/-- Proposition 10.15 (`prop:burnside`): for an expression `E` of `f` and a prime `p`, the numbers
 `τ, φ` defined at the root satisfy `τ(n) = f(n + p)` and `f(n + p) ≡ φ(n) (mod p)` for all `n ∈ I`;
 at every node, `τ_x - φ_x` is a non-negative multiple of `p`. -/
 theorem prop_burnside {p : ℕ} (hp : p.Prime) (E : Expr) (n : ℕ+) :
@@ -91,7 +91,7 @@ theorem prop_burnside {p : ℕ} (hp : p.Prime) (E : Expr) (n : ℕ+) :
   obtain ⟨h1, h2, h3⟩ := E.tauPhi_spec hp n
   exact ⟨h1, h1 ▸ h3, h2, (Nat.modEq_iff_dvd' h2).mp h3.symm⟩
 
-/-- Proposition 10.14 for a natural function `f` (through any of its expressions). -/
+/-- Proposition 10.15 for a natural function `f` (through any of its expressions). -/
 theorem prop_burnside_fn {p : ℕ} (hp : p.Prime) {f : ℕ+ → ℕ+} (hf : IsNatural f) :
     ∃ E : Expr, E.eval = f ∧ ∀ n : ℕ+,
       (E.tauPhi p n).1 = (f ⟨n + p, by have := n.pos; omega⟩ : ℕ) ∧
@@ -99,7 +99,7 @@ theorem prop_burnside_fn {p : ℕ} (hp : p.Prime) {f : ℕ+ → ℕ+} (hf : IsNa
   obtain ⟨E, rfl⟩ := Expr.exists_expr hf
   exact ⟨E, rfl, fun n => ⟨(prop_burnside hp E n).1, (prop_burnside hp E n).2.1⟩⟩
 
-/-- The example after Proposition 10.14: `a^{b^{n+p}} ≡ a^{b^{n+1} + (b^{n+p} - b^{n+1})/p} (mod p)`. -/
+/-- The example after Proposition 10.15: `a^{b^{n+p}} ≡ a^{b^{n+1} + (b^{n+p} - b^{n+1})/p} (mod p)`. -/
 theorem burnside_example {p : ℕ} (hp : p.Prime) (a b : ℕ+) (n : ℕ+) :
     (a : ℕ) ^ ((b : ℕ) ^ ((n : ℕ) + p)) ≡
       (a : ℕ) ^ ((b : ℕ) ^ ((n : ℕ) + 1) + ((b : ℕ) ^ ((n : ℕ) + p) - (b : ℕ) ^ ((n : ℕ) + 1)) / p)

@@ -4,7 +4,7 @@ import SEANAT.Steps
 # Lemma W, the extension induction (Lemma 14.11 of the paper)
 
 Data (D): a world `W⁻`, a polynomial `M` in its coordinates with a distinguished monomial `m*`, and
-`L' = Σ_σ L'_σ Λ_σ`; `D* = M Λ_0 - L'`. Proved once; Prop T, Prop F and the H3 step are instances. Part (ii) does not use the height-one argument (A1)+(A2): after the SC count,
+`L' = Σ_σ L'_σ Λ_σ`; `D* = M Λ_0 - L'`. Proved once; Prop E (c), Prop F and Prop H3 are instances. Part (ii) does not use the height-one argument (A1)+(A2): after the SC count,
 all generators but one are free, and a leading-coefficient elimination in the remaining variable
 shows that the prime `D*` generates `J_W`.
 -/
@@ -139,7 +139,7 @@ def expoQ (l : ℕ) : MvPolynomial GVar ℚ := rename Sum.inl (map (Int.castRing
 def World.Sspan (W : World) (σ : MvPolynomial ℕ ℤ) : Submodule ℚ (MvPolynomial GVar ℚ) :=
   Submodule.span ℚ (insert 1 (expoQ '' {l | l ∈ W.L ∧ base l = σ}))
 
-/-! ## Helpers for the admissibility criteria (Lemma 2.2) -/
+/-! ## Helpers for the admissibility criteria (Lemma 14.10) -/
 
 /-- `q_l` is the coefficient-one monomial `T^(expoM l)`. -/
 theorem expoQ_eq (l : ℕ) :
@@ -845,7 +845,7 @@ theorem lemmaW_iv (hSC : SchanuelConjecture) {r : ℝ} (hr : 1 < r) (h : d.Hyp r
     exact hL
   exact indep_of_dvd (fun v hv ↦ hv.1) (d.lemmaW hSC hr h hW).2.1 (fun v hv ↦ hv.2) hD
 
-/-- Criterion (C1) (Lemma 2.2): a monomial order with `m*` largest in `D*_0`, and no index of `m*`-type. -/
+/-- Criterion (C1) (Lemma 14.10): a monomial order with `m*` largest in `D*_0`, and no index of `m*`-type. -/
 theorem admissible_of_C1 {W : World} (hsub : W.Sub d.Wm) (ord : MonomialOrder GVar)
     (hocc : d.mstar ∈ (lamCoeff d.Dstar (X 0)).support)
     (horder : ∀ n ∈ (lamCoeff d.Dstar (X 0)).support, n ≠ d.mstar →
@@ -871,7 +871,7 @@ theorem admissible_of_C1 {W : World} (hsub : W.Sub d.Wm) (ord : MonomialOrder GV
   · intro l hl hb he
     exact hfree l hl hb ⟨monomial (ord.degree s) 1, by rw [he, monomial_mul, add_comm, one_mul]⟩
 
-/-- Criterion (C2) (Lemma 2.2). -/
+/-- Criterion (C2) (Lemma 14.10). -/
 theorem admissible_of_C2 {W : World} (hsub : W.Sub d.Wm) {σ₁ : MvPolynomial ℕ ℤ} (hσ : σ₁ ∈ d.Wm.R)
     (hσ0 : σ₁ ≠ X 0) (hconst : ∃ c : ℚ, c ≠ 0 ∧ lamCoeff d.L' σ₁ = C c)
     (hnoidx : ∀ l ∈ W.L, base l ≠ σ₁)
